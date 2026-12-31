@@ -1,0 +1,281 @@
+{
+  "Home_Esc": {
+    "key": 4
+  },
+  "Done": {
+    "action": "DoNothing"
+  },
+  "City": {
+    "action": "DoNothing"
+  },
+  "God": {
+    "action": "DoNothing"
+  },
+  "Friend": {
+    "action": "DoNothing"
+  },
+  "Mail": {
+    "action": "DoNothing"
+  },
+  "Mij_Gym": {
+    "action": "DoNothing"
+  },
+  "Mij_Gym_NoStamina": {
+    "key": 4
+  },
+  "Mij_Train": {
+    "action": "DoNothing"
+  },
+  "Mij_Train_NoStamina": {
+    "key": 4
+  },
+  "Mij_Goddess": {
+    "action": "DoNothing"
+  },
+  "Mij_Goddess_NoStamina": {
+    "key": 4
+  },
+  "Mij_Bond": {
+    "action": "DoNothing"
+  },
+  "Mij_Bond_NoStamina": {
+    "key": 4
+  },
+  "Mij_Temple": {
+    "action": "DoNothing"
+  },
+  "Mij_Temple_NoStamina": {
+    "key": 4
+  },
+  "Mij_Law": {
+    "action": "DoNothing"
+  },
+  "Mij_Law_NoStamina": {
+    "key": 4
+  },
+  "Mij_Time": {
+    "action": "DoNothing"
+  },
+  "Arena_Loop": {
+    "action": "DoNothing"
+  },
+  "Task": {
+    "action": "DoNothing"
+  },
+  "Fate_End": {
+    "action": "DoNothing"
+  },
+  "Ev_After": {
+    "action": "DoNothing"
+  },
+  "Ev_NoStamina": {
+    "key": 4
+  },
+  "Ev_Close": {
+    "key": 4
+  },
+  "Ev_Wait": {
+    "action": "DoNothing"
+  },
+  "Ev_Finish": {
+    "action": "DoNothing"
+  },
+  "Ev_Loop": {
+    "action": "DoNothing"
+  },
+  "Event": {
+    "action": "DoNothing"
+  },
+  "City_Fin": {
+    "action": "DoNothing"
+  },
+  "God_Fin": {
+    "action": "DoNothing"
+  },
+  "Friend_Fin": {
+    "action": "DoNothing"
+  },
+  "Mail_Fin": {
+    "action": "DoNothing"
+  },
+  "Collect": {
+    "action": "DoNothing"
+  },
+  "Mij_Gym_Fin": {
+    "action": "DoNothing"
+  },
+  "Mij_Train_Fin": {
+    "action": "DoNothing"
+  },
+  "Mij_Goddess_Fin": {
+    "action": "DoNothing"
+  },
+  "Mij_Bond_Fin": {
+    "action": "DoNothing"
+  },
+  "Mij_Temple_Fin": {
+    "action": "DoNothing"
+  },
+  "Mij_Law_Fin": {
+    "action": "DoNothing"
+  },
+  "Mij_Time_Fin": {
+    "action": "DoNothing"
+  },
+  "Mij": {
+    "action": "DoNothing"
+  },
+  "Daily": {
+    "action": "DoNothing"
+  },
+  "Leave_Popup": {
+    "key": 4
+  },
+  "Leave_Prep": {
+    "key": 4
+  },
+  "Daily_End": {
+    "action": "DoNothing"
+  },
+  "DailyCity_Skip": {
+    "action": "DoNothing"
+  },
+  "DailyCity_Enter": {
+    "action": "DoNothing"
+  },
+  "DailyCity_Retry": {
+    "action": "DoNothing"
+  },
+  "DailyGod_Skip": {
+    "action": "DoNothing"
+  },
+  "DailyGod_Enter": {
+    "action": "DoNothing"
+  },
+  "DailyGod_Retry": {
+    "action": "DoNothing"
+  },
+  "DailyFriend_Skip": {
+    "action": "DoNothing"
+  },
+  "DailyFriend_Enter": {
+    "action": "DoNothing"
+  },
+  "DailyFriend_Retry": {
+    "action": "DoNothing"
+  },
+  "DailyTask_Skip": {
+    "action": "DoNothing"
+  },
+  "DailyTask_Enter": {
+    "action": "DoNothing"
+  },
+  "DailyTask_Retry": {
+    "action": "DoNothing"
+  },
+  "CheckMail": {
+    "action": "DoNothing"
+  },
+  "CheckMail_Retry": {
+    "action": "DoNothing"
+  },
+  "DailyClaim": {
+    "action": "DoNothing"
+  },
+  "Arena": {
+    "action": "DoNothing"
+  },
+  "Summon": {
+    "action": "DoNothing"
+  },
+  "Fate": {
+    "action": "DoNothing"
+  },
+  "Fate_CloseEsc1": {
+    "key": 4
+  },
+  "Fate_CloseEsc2": {
+    "key": 4
+  },
+  "Fate_CloseEsc3": {
+    "key": 4
+  },
+  "Fate_CloseEsc4": {
+    "key": 4
+  },
+  "Fate_CloseEsc5": {
+    "key": 4
+  },
+  "Fate_CloseEsc6": {
+    "key": 4
+  },
+  "Fate_CloseEsc7": {
+    "key": 4
+  },
+  "Fate_CloseEsc8": {
+    "key": 4
+  },
+  "Fate_CloseEsc9": {
+    "key": 4
+  },
+  "Fate_CloseEsc10": {
+    "key": 4
+  },
+  "Fate_CloseEsc11": {
+    "key": 4
+  },
+  "Fate_CloseEsc12": {
+    "key": 4
+  },
+  "Fate_Low": {
+    "key": 4
+  },
+  "Fate_Rest": {
+    "action": "DoNothing"
+  },
+  "Start": {
+    "action": "DoNothing"
+  },
+  "Boot_Wait": {
+    "action": "DoNothing"
+  },
+  "Boot_Esc": {
+    "key": 4
+  },
+  "Boot_Loop": {
+    "action": "DoNothing"
+  },
+  "Boot_In": {
+    "action": "DoNothing"
+  },
+  "Host_Zero": {
+    "key": 4
+  },
+  "Host_Still": {
+    "key": 4
+  },
+  "Host_End": {
+    "action": "DoNothing"
+  },
+  "Host": {
+    "action": "DoNothing"
+  },
+  "Quit": {
+    "action": "DoNothing"
+  },
+  "Quit_Main": {
+    "key": 4
+  },
+  "Arena_Fight": {
+    "action": "DoNothing"
+  },
+  "Arena_FightLong": {
+    "action": "DoNothing"
+  },
+  "Ev_OneDone": {
+    "action": "DoNothing"
+  },
+  "Ev_OneClose": {
+    "key": 4
+  }
+}

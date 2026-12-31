@@ -1,0 +1,5323 @@
+{
+  "interface_version": 2,
+  "name": "MaaLangrisser",
+  "label": "$app",
+  "title": "MaaLangrisser v0.9.6",
+  "icon": "logo.ico",
+  "version": "v0.9.6",
+  "description": "$app.d",
+  "languages": {
+    "zh_cn": "locales/zh_cn.json",
+    "zh_tw": "locales/zh_tw.json",
+    "en_us": "locales/en_us.json",
+    "ja_jp": "locales/ja_jp.json"
+  },
+  "controller": [
+    {
+      "name": "Win32-Bg",
+      "label": "$ctl.bg",
+      "description": "$ctl.bg.d",
+      "type": "Win32",
+      "win32": {
+        "class_regex": "UnityWndClass",
+        "window_regex": "夢幻模擬戰",
+        "screencap": "FramePool",
+        "mouse": "1024",
+        "keyboard": "SendMessageWithCursorPos"
+      }
+    },
+    {
+      "name": "Win32-PW",
+      "label": "$ctl.pw",
+      "description": "$ctl.pw.d",
+      "type": "Win32",
+      "win32": {
+        "class_regex": "UnityWndClass",
+        "window_regex": "夢幻模擬戰",
+        "screencap": "PrintWindow",
+        "mouse": "1024",
+        "keyboard": "SendMessageWithCursorPos"
+      }
+    },
+    {
+      "name": "Win32-Mouse",
+      "label": "$ctl.mouse",
+      "description": "$ctl.mouse.d",
+      "type": "Win32",
+      "win32": {
+        "class_regex": "UnityWndClass",
+        "window_regex": "夢幻模擬戰",
+        "screencap": "FramePool",
+        "mouse": "SendMessageWithCursorPos",
+        "keyboard": "SendMessageWithCursorPos"
+      }
+    },
+    {
+      "name": "Win32-Fg",
+      "label": "$ctl.fg",
+      "description": "$ctl.fg.d",
+      "type": "Win32",
+      "win32": {
+        "class_regex": "UnityWndClass",
+        "window_regex": "夢幻模擬戰",
+        "screencap": "DXGI_DesktopDup_Window",
+        "mouse": "Seize",
+        "keyboard": "Seize"
+      }
+    },
+    {
+      "name": "Emulator",
+      "type": "Adb",
+      "attach_resource_path": [
+        "./resource/adb"
+      ],
+      "label": "$ctl.adb",
+      "description": "$ctl.adb.d"
+    }
+  ],
+  "pretask": [
+    {
+      "name": "Notice",
+      "exec": "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "../../start.ps1",
+        "-Notice"
+      ]
+    },
+    {
+      "name": "Prepare",
+      "exec": "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+      "controller": [
+        "Win32-Bg",
+        "Win32-PW",
+        "Win32-Mouse",
+        "Win32-Fg"
+      ],
+      "option": [
+        "Launch_Auto"
+      ],
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "../../start.ps1",
+        "-Prepare",
+        "-Options"
+      ]
+    }
+  ],
+  "resource": [
+    {
+      "name": "TW",
+      "label": "$res.tw",
+      "path": [
+        "./resource/base"
+      ]
+    }
+  ],
+  "task": [
+    {
+      "name": "Start",
+      "entry": "Start",
+      "label": "$t.start",
+      "description": "$t.start.d",
+      "default_check": true,
+      "option": [
+        "Launch_Auto",
+        "Emu_Package"
+      ]
+    },
+    {
+      "name": "Daily",
+      "entry": "Daily",
+      "label": "$t.daily",
+      "description": "$t.daily.d",
+      "default_check": true,
+      "pipeline_override": {
+        "DailyTask_Open": {
+          "enabled": false
+        },
+        "DailyTask_World": {
+          "enabled": false
+        },
+        "DailyStop_Main": {
+          "enabled": true
+        },
+        "DailyStop_World": {
+          "enabled": true
+        },
+        "DailyTask_Enter": {
+          "enabled": false
+        }
+      }
+    },
+    {
+      "name": "CheckMail",
+      "entry": "CheckMail",
+      "label": "$t.checkmail",
+      "description": "$t.checkmail.d",
+      "default_check": true
+    },
+    {
+      "name": "Host",
+      "entry": "Host",
+      "label": "$t.host",
+      "description": "$t.host.d",
+      "default_check": false
+    },
+    {
+      "name": "Mijing",
+      "entry": "Mij",
+      "label": "$t.mij",
+      "description": "$t.mij.d",
+      "default_check": false,
+      "option": [
+        "Mij_Burger",
+        "Mij_Gym",
+        "Mij_Train",
+        "Mij_Goddess",
+        "Mij_Bond",
+        "Mij_Temple",
+        "Mij_Law",
+        "Mij_Time"
+      ]
+    },
+    {
+      "name": "TaskMid",
+      "entry": "DailyClaim",
+      "label": "$t.taskmid",
+      "description": "$t.taskmid.d",
+      "default_check": false
+    },
+    {
+      "name": "Fate",
+      "entry": "Fate",
+      "label": "$t.fate",
+      "description": "$t.fate.d",
+      "default_check": false,
+      "option": [
+        "Fate_Auto",
+        "Fate_Burger"
+      ]
+    },
+    {
+      "name": "Arena",
+      "entry": "Arena",
+      "label": "$t.arena",
+      "description": "$t.arena.d",
+      "default_check": false,
+      "option": [
+        "Arena_Count",
+        "Arena_Target"
+      ]
+    },
+    {
+      "name": "Summon",
+      "entry": "Summon",
+      "label": "$t.summon",
+      "description": "$t.summon.d",
+      "default_check": false,
+      "option": [
+        "Summon_Count"
+      ]
+    },
+    {
+      "name": "Event",
+      "entry": "Event",
+      "label": "$t.event",
+      "description": "$t.event.d",
+      "default_check": false,
+      "option": [
+        "Event_Max",
+        "Event_Rounds",
+        "Event_Wait"
+      ]
+    },
+    {
+      "name": "Task",
+      "entry": "DailyClaim",
+      "label": "$t.task",
+      "description": "$t.task.d",
+      "default_check": true
+    },
+    {
+      "name": "Quit",
+      "entry": "Quit",
+      "label": "$t.quit",
+      "description": "$t.quit.d",
+      "default_check": false,
+      "option": [
+        "Emu_Package"
+      ]
+    }
+  ],
+  "preset": [
+    {
+      "name": "Safe",
+      "label": "$p.safe",
+      "task": [
+        {
+          "name": "Start",
+          "enabled": true
+        },
+        {
+          "name": "Daily",
+          "enabled": true
+        },
+        {
+          "name": "CheckMail",
+          "enabled": true
+        },
+        {
+          "name": "Task",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "All",
+      "label": "$p.all",
+      "task": [
+        {
+          "name": "Start",
+          "enabled": true
+        },
+        {
+          "name": "Daily",
+          "enabled": true
+        },
+        {
+          "name": "CheckMail",
+          "enabled": true
+        },
+        {
+          "name": "Host",
+          "enabled": true
+        },
+        {
+          "name": "Mijing",
+          "enabled": true
+        },
+        {
+          "name": "TaskMid",
+          "enabled": true
+        },
+        {
+          "name": "Fate",
+          "enabled": true
+        },
+        {
+          "name": "Arena",
+          "enabled": true
+        },
+        {
+          "name": "Summon",
+          "enabled": true
+        },
+        {
+          "name": "Event",
+          "enabled": true
+        },
+        {
+          "name": "Task",
+          "enabled": true
+        },
+        {
+          "name": "Quit",
+          "enabled": false
+        }
+      ]
+    }
+  ],
+  "option": {
+    "Gym_Count": {
+      "type": "select",
+      "label": "$o.Gym.count",
+      "cases": [
+        {
+          "name": "reward",
+          "label": "$o.count.reward",
+          "pipeline_override": {
+            "Mij_Gym_ResultDone": {
+              "enabled": true
+            },
+            "Mij_Gym_Again": {
+              "max_hit": 12
+            }
+          }
+        },
+        {
+          "name": "1",
+          "label": "$o.count.1",
+          "pipeline_override": {
+            "Mij_Gym_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Gym_Again": {
+              "enabled": false,
+              "max_hit": 1
+            }
+          }
+        },
+        {
+          "name": "2",
+          "label": "$o.count.2",
+          "pipeline_override": {
+            "Mij_Gym_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Gym_Again": {
+              "enabled": true,
+              "max_hit": 1
+            }
+          }
+        },
+        {
+          "name": "3",
+          "label": "$o.count.3",
+          "pipeline_override": {
+            "Mij_Gym_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Gym_Again": {
+              "enabled": true,
+              "max_hit": 2
+            }
+          }
+        },
+        {
+          "name": "4",
+          "label": "$o.count.4",
+          "pipeline_override": {
+            "Mij_Gym_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Gym_Again": {
+              "enabled": true,
+              "max_hit": 3
+            }
+          }
+        },
+        {
+          "name": "5",
+          "label": "$o.count.5",
+          "pipeline_override": {
+            "Mij_Gym_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Gym_Again": {
+              "enabled": true,
+              "max_hit": 4
+            }
+          }
+        },
+        {
+          "name": "6",
+          "label": "$o.count.6",
+          "pipeline_override": {
+            "Mij_Gym_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Gym_Again": {
+              "enabled": true,
+              "max_hit": 5
+            }
+          }
+        },
+        {
+          "name": "7",
+          "label": "$o.count.7",
+          "pipeline_override": {
+            "Mij_Gym_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Gym_Again": {
+              "enabled": true,
+              "max_hit": 6
+            }
+          }
+        },
+        {
+          "name": "8",
+          "label": "$o.count.8",
+          "pipeline_override": {
+            "Mij_Gym_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Gym_Again": {
+              "enabled": true,
+              "max_hit": 7
+            }
+          }
+        }
+      ],
+      "default_case": "reward",
+      "description": "$o.count.desc",
+      "icon": "icons/gym.png"
+    },
+    "Train_Count": {
+      "type": "select",
+      "label": "$o.Train.count",
+      "cases": [
+        {
+          "name": "1",
+          "label": "$o.count.1",
+          "pipeline_override": {
+            "Mij_Train_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Train_Again": {
+              "enabled": false,
+              "max_hit": 1
+            },
+            "Mij_Train_Once": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "reward",
+          "label": "$o.count.reward",
+          "pipeline_override": {
+            "Mij_Train_ResultDone": {
+              "enabled": true
+            },
+            "Mij_Train_Again": {
+              "max_hit": 12
+            },
+            "Mij_Train_Once": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "2",
+          "label": "$o.count.2",
+          "pipeline_override": {
+            "Mij_Train_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Train_Again": {
+              "enabled": true,
+              "max_hit": 1
+            },
+            "Mij_Train_Once": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "3",
+          "label": "$o.count.3",
+          "pipeline_override": {
+            "Mij_Train_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Train_Again": {
+              "enabled": true,
+              "max_hit": 2
+            },
+            "Mij_Train_Once": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "4",
+          "label": "$o.count.4",
+          "pipeline_override": {
+            "Mij_Train_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Train_Again": {
+              "enabled": true,
+              "max_hit": 3
+            },
+            "Mij_Train_Once": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "5",
+          "label": "$o.count.5",
+          "pipeline_override": {
+            "Mij_Train_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Train_Again": {
+              "enabled": true,
+              "max_hit": 4
+            },
+            "Mij_Train_Once": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "6",
+          "label": "$o.count.6",
+          "pipeline_override": {
+            "Mij_Train_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Train_Again": {
+              "enabled": true,
+              "max_hit": 5
+            },
+            "Mij_Train_Once": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "7",
+          "label": "$o.count.7",
+          "pipeline_override": {
+            "Mij_Train_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Train_Again": {
+              "enabled": true,
+              "max_hit": 6
+            },
+            "Mij_Train_Once": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "8",
+          "label": "$o.count.8",
+          "pipeline_override": {
+            "Mij_Train_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Train_Again": {
+              "enabled": true,
+              "max_hit": 7
+            },
+            "Mij_Train_Once": {
+              "enabled": false
+            }
+          }
+        }
+      ],
+      "default_case": "1",
+      "description": "$o.count.desc",
+      "icon": "icons/train.png"
+    },
+    "Goddess_Count": {
+      "type": "select",
+      "label": "$o.Goddess.count",
+      "cases": [
+        {
+          "name": "reward",
+          "label": "$o.count.reward",
+          "pipeline_override": {
+            "Mij_Goddess_ResultDone": {
+              "enabled": true
+            },
+            "Mij_Goddess_Again": {
+              "max_hit": 12
+            }
+          }
+        },
+        {
+          "name": "1",
+          "label": "$o.count.1",
+          "pipeline_override": {
+            "Mij_Goddess_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Goddess_Again": {
+              "enabled": false,
+              "max_hit": 1
+            }
+          }
+        },
+        {
+          "name": "2",
+          "label": "$o.count.2",
+          "pipeline_override": {
+            "Mij_Goddess_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Goddess_Again": {
+              "enabled": true,
+              "max_hit": 1
+            }
+          }
+        },
+        {
+          "name": "3",
+          "label": "$o.count.3",
+          "pipeline_override": {
+            "Mij_Goddess_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Goddess_Again": {
+              "enabled": true,
+              "max_hit": 2
+            }
+          }
+        },
+        {
+          "name": "4",
+          "label": "$o.count.4",
+          "pipeline_override": {
+            "Mij_Goddess_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Goddess_Again": {
+              "enabled": true,
+              "max_hit": 3
+            }
+          }
+        },
+        {
+          "name": "5",
+          "label": "$o.count.5",
+          "pipeline_override": {
+            "Mij_Goddess_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Goddess_Again": {
+              "enabled": true,
+              "max_hit": 4
+            }
+          }
+        },
+        {
+          "name": "6",
+          "label": "$o.count.6",
+          "pipeline_override": {
+            "Mij_Goddess_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Goddess_Again": {
+              "enabled": true,
+              "max_hit": 5
+            }
+          }
+        },
+        {
+          "name": "7",
+          "label": "$o.count.7",
+          "pipeline_override": {
+            "Mij_Goddess_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Goddess_Again": {
+              "enabled": true,
+              "max_hit": 6
+            }
+          }
+        },
+        {
+          "name": "8",
+          "label": "$o.count.8",
+          "pipeline_override": {
+            "Mij_Goddess_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Goddess_Again": {
+              "enabled": true,
+              "max_hit": 7
+            }
+          }
+        }
+      ],
+      "default_case": "reward",
+      "description": "$o.count.desc",
+      "icon": "icons/goddess.png"
+    },
+    "Bond_Count": {
+      "type": "select",
+      "label": "$o.Bond.count",
+      "cases": [
+        {
+          "name": "reward",
+          "label": "$o.count.reward",
+          "pipeline_override": {
+            "Mij_Bond_ResultDone": {
+              "enabled": true
+            },
+            "Mij_Bond_Again": {
+              "max_hit": 12
+            }
+          }
+        },
+        {
+          "name": "1",
+          "label": "$o.count.1",
+          "pipeline_override": {
+            "Mij_Bond_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Bond_Again": {
+              "enabled": false,
+              "max_hit": 1
+            }
+          }
+        },
+        {
+          "name": "2",
+          "label": "$o.count.2",
+          "pipeline_override": {
+            "Mij_Bond_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Bond_Again": {
+              "enabled": true,
+              "max_hit": 1
+            }
+          }
+        },
+        {
+          "name": "3",
+          "label": "$o.count.3",
+          "pipeline_override": {
+            "Mij_Bond_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Bond_Again": {
+              "enabled": true,
+              "max_hit": 2
+            }
+          }
+        },
+        {
+          "name": "4",
+          "label": "$o.count.4",
+          "pipeline_override": {
+            "Mij_Bond_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Bond_Again": {
+              "enabled": true,
+              "max_hit": 3
+            }
+          }
+        },
+        {
+          "name": "5",
+          "label": "$o.count.5",
+          "pipeline_override": {
+            "Mij_Bond_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Bond_Again": {
+              "enabled": true,
+              "max_hit": 4
+            }
+          }
+        },
+        {
+          "name": "6",
+          "label": "$o.count.6",
+          "pipeline_override": {
+            "Mij_Bond_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Bond_Again": {
+              "enabled": true,
+              "max_hit": 5
+            }
+          }
+        },
+        {
+          "name": "7",
+          "label": "$o.count.7",
+          "pipeline_override": {
+            "Mij_Bond_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Bond_Again": {
+              "enabled": true,
+              "max_hit": 6
+            }
+          }
+        },
+        {
+          "name": "8",
+          "label": "$o.count.8",
+          "pipeline_override": {
+            "Mij_Bond_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Bond_Again": {
+              "enabled": true,
+              "max_hit": 7
+            }
+          }
+        }
+      ],
+      "default_case": "reward",
+      "description": "$o.count.desc",
+      "icon": "icons/bond.png"
+    },
+    "Law_Count": {
+      "type": "select",
+      "label": "$o.Law.count",
+      "cases": [
+        {
+          "name": "reward",
+          "label": "$o.count.reward",
+          "pipeline_override": {
+            "Mij_Law_ResultDone": {
+              "enabled": true
+            },
+            "Mij_Law_Again": {
+              "max_hit": 12
+            }
+          }
+        },
+        {
+          "name": "1",
+          "label": "$o.count.1",
+          "pipeline_override": {
+            "Mij_Law_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Law_Again": {
+              "enabled": false,
+              "max_hit": 1
+            }
+          }
+        },
+        {
+          "name": "2",
+          "label": "$o.count.2",
+          "pipeline_override": {
+            "Mij_Law_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Law_Again": {
+              "enabled": true,
+              "max_hit": 1
+            }
+          }
+        },
+        {
+          "name": "3",
+          "label": "$o.count.3",
+          "pipeline_override": {
+            "Mij_Law_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Law_Again": {
+              "enabled": true,
+              "max_hit": 2
+            }
+          }
+        },
+        {
+          "name": "4",
+          "label": "$o.count.4",
+          "pipeline_override": {
+            "Mij_Law_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Law_Again": {
+              "enabled": true,
+              "max_hit": 3
+            }
+          }
+        },
+        {
+          "name": "5",
+          "label": "$o.count.5",
+          "pipeline_override": {
+            "Mij_Law_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Law_Again": {
+              "enabled": true,
+              "max_hit": 4
+            }
+          }
+        },
+        {
+          "name": "6",
+          "label": "$o.count.6",
+          "pipeline_override": {
+            "Mij_Law_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Law_Again": {
+              "enabled": true,
+              "max_hit": 5
+            }
+          }
+        },
+        {
+          "name": "7",
+          "label": "$o.count.7",
+          "pipeline_override": {
+            "Mij_Law_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Law_Again": {
+              "enabled": true,
+              "max_hit": 6
+            }
+          }
+        },
+        {
+          "name": "8",
+          "label": "$o.count.8",
+          "pipeline_override": {
+            "Mij_Law_ResultDone": {
+              "enabled": false
+            },
+            "Mij_Law_Again": {
+              "enabled": true,
+              "max_hit": 7
+            }
+          }
+        }
+      ],
+      "default_case": "reward",
+      "description": "$o.count.desc",
+      "icon": "icons/law.png"
+    },
+    "Gym_G1": {
+      "type": "select",
+      "label": "$o.Gym_G1",
+      "cases": [
+        {
+          "name": "安東的魔鬼訓練",
+          "label": "安東的魔鬼訓練",
+          "pipeline_override": {
+            "Mij_Gym_StageG1": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Gym_StageG1.pick",
+                  "recognition": "OCR",
+                  "expected": "安[東东]|安束",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageG1.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageG1.1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "集中力！瓊斯的秘技",
+          "label": "集中力！瓊斯的秘技",
+          "pipeline_override": {
+            "Mij_Gym_StageG1": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Gym_StageG1.pick",
+                  "recognition": "OCR",
+                  "expected": "[瓊琼]斯|[琼瓊]斯",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageG1.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageG1.1"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "default_case": "安東的魔鬼訓練",
+      "icon": "icons/gym.png"
+    },
+    "Gym_G2": {
+      "type": "select",
+      "label": "$o.Gym_G2",
+      "cases": [
+        {
+          "name": "逆襲之魂—巴蘭",
+          "label": "逆襲之魂—巴蘭",
+          "pipeline_override": {
+            "Mij_Gym_StageG2": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Gym_StageG2.pick",
+                  "recognition": "OCR",
+                  "expected": "巴[蘭兰]|巴[兰蘭]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageG2.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageG2.1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "自由的戰士—洛基",
+          "label": "自由的戰士—洛基",
+          "pipeline_override": {
+            "Mij_Gym_StageG2": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Gym_StageG2.pick",
+                  "recognition": "OCR",
+                  "expected": "洛基",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageG2.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageG2.1"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "default_case": "逆襲之魂—巴蘭",
+      "icon": "icons/gym.png"
+    },
+    "Gym_G3": {
+      "type": "select",
+      "label": "$o.Gym_G3",
+      "cases": [
+        {
+          "name": "疾風之薩姆森",
+          "label": "疾風之薩姆森",
+          "pipeline_override": {
+            "Mij_Gym_StageG3": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Gym_StageG3.pick",
+                  "recognition": "OCR",
+                  "expected": "[薩萨]姆森|[萨薩]姆森",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageG3.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageG3.1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "尼姆的慈愛之間",
+          "label": "尼姆的慈愛之間",
+          "pipeline_override": {
+            "Mij_Gym_StageG3": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Gym_StageG3.pick",
+                  "recognition": "OCR",
+                  "expected": "尼姆",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageG3.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageG3.1"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "default_case": "尼姆的慈愛之間",
+      "icon": "icons/gym.png"
+    },
+    "Gym_Sun": {
+      "type": "select",
+      "label": "$o.Gym_Sun",
+      "cases": [
+        {
+          "name": "安東的魔鬼訓練",
+          "label": "安東的魔鬼訓練",
+          "pipeline_override": {
+            "Mij_Gym_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Gym_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "安[東东]|安束",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.1"
+                },
+                {
+                  "sub_name": "Mij_Gym_StageSun.gG1",
+                  "recognition": "OCR",
+                  "expected": "安[東东]|安束|[瓊琼]斯|[琼瓊]斯",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.gG1",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.3"
+                },
+                {
+                  "sub_name": "Mij_Gym_StageSun.gG2",
+                  "recognition": "OCR",
+                  "expected": "巴[蘭兰]|巴[兰蘭]|洛基",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.gG2",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.5"
+                },
+                {
+                  "sub_name": "Mij_Gym_StageSun.gG3",
+                  "recognition": "OCR",
+                  "expected": "[薩萨]姆森|[萨薩]姆森|尼姆",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.gG3",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.7"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "集中力！瓊斯的秘技",
+          "label": "集中力！瓊斯的秘技",
+          "pipeline_override": {
+            "Mij_Gym_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Gym_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "[瓊琼]斯|[琼瓊]斯",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.1"
+                },
+                {
+                  "sub_name": "Mij_Gym_StageSun.gG1",
+                  "recognition": "OCR",
+                  "expected": "安[東东]|安束|[瓊琼]斯|[琼瓊]斯",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.gG1",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.3"
+                },
+                {
+                  "sub_name": "Mij_Gym_StageSun.gG2",
+                  "recognition": "OCR",
+                  "expected": "巴[蘭兰]|巴[兰蘭]|洛基",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.gG2",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.5"
+                },
+                {
+                  "sub_name": "Mij_Gym_StageSun.gG3",
+                  "recognition": "OCR",
+                  "expected": "[薩萨]姆森|[萨薩]姆森|尼姆",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.gG3",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.7"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "逆襲之魂—巴蘭",
+          "label": "逆襲之魂—巴蘭",
+          "pipeline_override": {
+            "Mij_Gym_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Gym_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "巴[蘭兰]|巴[兰蘭]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.1"
+                },
+                {
+                  "sub_name": "Mij_Gym_StageSun.gG1",
+                  "recognition": "OCR",
+                  "expected": "安[東东]|安束|[瓊琼]斯|[琼瓊]斯",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.gG1",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.3"
+                },
+                {
+                  "sub_name": "Mij_Gym_StageSun.gG2",
+                  "recognition": "OCR",
+                  "expected": "巴[蘭兰]|巴[兰蘭]|洛基",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.gG2",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.5"
+                },
+                {
+                  "sub_name": "Mij_Gym_StageSun.gG3",
+                  "recognition": "OCR",
+                  "expected": "[薩萨]姆森|[萨薩]姆森|尼姆",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.gG3",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.7"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "自由的戰士—洛基",
+          "label": "自由的戰士—洛基",
+          "pipeline_override": {
+            "Mij_Gym_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Gym_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "洛基",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.1"
+                },
+                {
+                  "sub_name": "Mij_Gym_StageSun.gG1",
+                  "recognition": "OCR",
+                  "expected": "安[東东]|安束|[瓊琼]斯|[琼瓊]斯",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.gG1",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.3"
+                },
+                {
+                  "sub_name": "Mij_Gym_StageSun.gG2",
+                  "recognition": "OCR",
+                  "expected": "巴[蘭兰]|巴[兰蘭]|洛基",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.gG2",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.5"
+                },
+                {
+                  "sub_name": "Mij_Gym_StageSun.gG3",
+                  "recognition": "OCR",
+                  "expected": "[薩萨]姆森|[萨薩]姆森|尼姆",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.gG3",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.7"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "疾風之薩姆森",
+          "label": "疾風之薩姆森",
+          "pipeline_override": {
+            "Mij_Gym_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Gym_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "[薩萨]姆森|[萨薩]姆森",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.1"
+                },
+                {
+                  "sub_name": "Mij_Gym_StageSun.gG1",
+                  "recognition": "OCR",
+                  "expected": "安[東东]|安束|[瓊琼]斯|[琼瓊]斯",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.gG1",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.3"
+                },
+                {
+                  "sub_name": "Mij_Gym_StageSun.gG2",
+                  "recognition": "OCR",
+                  "expected": "巴[蘭兰]|巴[兰蘭]|洛基",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.gG2",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.5"
+                },
+                {
+                  "sub_name": "Mij_Gym_StageSun.gG3",
+                  "recognition": "OCR",
+                  "expected": "[薩萨]姆森|[萨薩]姆森|尼姆",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.gG3",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.7"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "尼姆的慈愛之間",
+          "label": "尼姆的慈愛之間",
+          "pipeline_override": {
+            "Mij_Gym_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Gym_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "尼姆",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.1"
+                },
+                {
+                  "sub_name": "Mij_Gym_StageSun.gG1",
+                  "recognition": "OCR",
+                  "expected": "安[東东]|安束|[瓊琼]斯|[琼瓊]斯",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.gG1",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.3"
+                },
+                {
+                  "sub_name": "Mij_Gym_StageSun.gG2",
+                  "recognition": "OCR",
+                  "expected": "巴[蘭兰]|巴[兰蘭]|洛基",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.gG2",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.5"
+                },
+                {
+                  "sub_name": "Mij_Gym_StageSun.gG3",
+                  "recognition": "OCR",
+                  "expected": "[薩萨]姆森|[萨薩]姆森|尼姆",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Gym_StageSun.gG3",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Gym_StageSun.7"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "default_case": "尼姆的慈愛之間",
+      "icon": "icons/gym.png"
+    },
+    "Gym_Fallback": {
+      "type": "select",
+      "label": "$o.Gym_Fallback",
+      "cases": [
+        {
+          "name": "any",
+          "label": "$o.fallback.any",
+          "pipeline_override": {
+            "Mij_Gym_StageAny": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "skip",
+          "label": "$o.fallback.skip",
+          "pipeline_override": {
+            "Mij_Gym_StageAny": {
+              "enabled": false
+            }
+          }
+        }
+      ],
+      "default_case": "any",
+      "icon": "icons/gym.png"
+    },
+    "Law_G1": {
+      "type": "select",
+      "label": "$o.Law_G1",
+      "cases": [
+        {
+          "name": "榮耀之劍",
+          "label": "榮耀之劍",
+          "pipeline_override": {
+            "Mij_Law_StageG1": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageG1.pick",
+                  "recognition": "OCR",
+                  "expected": "[榮荣]耀|[荣榮]耀|[榮荣]燿",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageG1.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageG1.1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "晦暗之匕",
+          "label": "晦暗之匕",
+          "pipeline_override": {
+            "Mij_Law_StageG1": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageG1.pick",
+                  "recognition": "OCR",
+                  "expected": "晦暗",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageG1.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageG1.1"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "default_case": "榮耀之劍",
+      "icon": "icons/law.png"
+    },
+    "Law_G2": {
+      "type": "select",
+      "label": "$o.Law_G2",
+      "cases": [
+        {
+          "name": "堅毅之盔",
+          "label": "堅毅之盔",
+          "pipeline_override": {
+            "Mij_Law_StageG2": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageG2.pick",
+                  "recognition": "OCR",
+                  "expected": "[堅坚]毅|[坚堅]毅",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageG2.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageG2.1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "迅捷之鍪",
+          "label": "迅捷之鍪",
+          "pipeline_override": {
+            "Mij_Law_StageG2": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageG2.pick",
+                  "recognition": "OCR",
+                  "expected": "迅捷",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageG2.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageG2.1"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "default_case": "堅毅之盔",
+      "icon": "icons/law.png"
+    },
+    "Law_G3": {
+      "type": "select",
+      "label": "$o.Law_G3",
+      "cases": [
+        {
+          "name": "勢威之斧",
+          "label": "勢威之斧",
+          "pipeline_override": {
+            "Mij_Law_StageG3": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageG3.pick",
+                  "recognition": "OCR",
+                  "expected": "[勢势]威|[势勢]威",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageG3.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageG3.1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "慈愛之錘",
+          "label": "慈愛之錘",
+          "pipeline_override": {
+            "Mij_Law_StageG3": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageG3.pick",
+                  "recognition": "OCR",
+                  "expected": "慈[愛爱]|慈[爱愛]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageG3.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageG3.1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "疾猛之弓",
+          "label": "疾猛之弓",
+          "pipeline_override": {
+            "Mij_Law_StageG3": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageG3.pick",
+                  "recognition": "OCR",
+                  "expected": "疾猛",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageG3.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageG3.1"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "default_case": "勢威之斧",
+      "icon": "icons/law.png"
+    },
+    "Law_G4": {
+      "type": "select",
+      "label": "$o.Law_G4",
+      "cases": [
+        {
+          "name": "輕靈之甲",
+          "label": "輕靈之甲",
+          "pipeline_override": {
+            "Mij_Law_StageG4": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageG4.pick",
+                  "recognition": "OCR",
+                  "expected": "[輕轻][靈灵]|[轻輕][灵靈]|[輕轻][灵靈]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageG4.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageG4.1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "護佑之羽",
+          "label": "護佑之羽",
+          "pipeline_override": {
+            "Mij_Law_StageG4": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageG4.pick",
+                  "recognition": "OCR",
+                  "expected": "[護护]佑|[护護]佑",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageG4.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageG4.1"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "default_case": "輕靈之甲",
+      "icon": "icons/law.png"
+    },
+    "Law_G5": {
+      "type": "select",
+      "label": "$o.Law_G5",
+      "cases": [
+        {
+          "name": "鋒銳之槍",
+          "label": "鋒銳之槍",
+          "pipeline_override": {
+            "Mij_Law_StageG5": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageG5.pick",
+                  "recognition": "OCR",
+                  "expected": "[鋒锋][銳锐]|[锋鋒][锐銳]|[鋒锋][锐銳]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageG5.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageG5.1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "睿智之杖",
+          "label": "睿智之杖",
+          "pipeline_override": {
+            "Mij_Law_StageG5": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageG5.pick",
+                  "recognition": "OCR",
+                  "expected": "睿智",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageG5.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageG5.1"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "default_case": "鋒銳之槍",
+      "icon": "icons/law.png"
+    },
+    "Law_G6": {
+      "type": "select",
+      "label": "$o.Law_G6",
+      "cases": [
+        {
+          "name": "淵嶽之鎧",
+          "label": "淵嶽之鎧",
+          "pipeline_override": {
+            "Mij_Law_StageG6": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageG6.pick",
+                  "recognition": "OCR",
+                  "expected": "[淵渊][嶽岳]|[渊淵][岳嶽]|[淵渊][岳嶽]|[淵渊][獄狱]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageG6.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageG6.1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "虔信之冠",
+          "label": "虔信之冠",
+          "pipeline_override": {
+            "Mij_Law_StageG6": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageG6.pick",
+                  "recognition": "OCR",
+                  "expected": "虔信|虔[誠诚]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageG6.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageG6.1"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "default_case": "淵嶽之鎧",
+      "icon": "icons/law.png"
+    },
+    "Law_Sun": {
+      "type": "select",
+      "label": "$o.Law_Sun",
+      "cases": [
+        {
+          "name": "榮耀之劍",
+          "label": "榮耀之劍",
+          "pipeline_override": {
+            "Mij_Law_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "[榮荣]耀|[荣榮]耀|[榮荣]燿",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageSun.1"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余][時时][間间]|剩[余餘][時时][間间]|剩[餘余][时時][間间]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ],
+                  "index": 3,
+                  "sub_name": "Mij_Law_StageSun.2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "晦暗之匕",
+          "label": "晦暗之匕",
+          "pipeline_override": {
+            "Mij_Law_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "晦暗",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageSun.1"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余][時时][間间]|剩[余餘][時时][間间]|剩[餘余][时時][間间]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ],
+                  "index": 3,
+                  "sub_name": "Mij_Law_StageSun.2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "堅毅之盔",
+          "label": "堅毅之盔",
+          "pipeline_override": {
+            "Mij_Law_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "[堅坚]毅|[坚堅]毅",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageSun.1"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余][時时][間间]|剩[余餘][時时][間间]|剩[餘余][时時][間间]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ],
+                  "index": 3,
+                  "sub_name": "Mij_Law_StageSun.2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "迅捷之鍪",
+          "label": "迅捷之鍪",
+          "pipeline_override": {
+            "Mij_Law_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "迅捷",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageSun.1"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余][時时][間间]|剩[余餘][時时][間间]|剩[餘余][时時][間间]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ],
+                  "index": 3,
+                  "sub_name": "Mij_Law_StageSun.2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "勢威之斧",
+          "label": "勢威之斧",
+          "pipeline_override": {
+            "Mij_Law_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "[勢势]威|[势勢]威",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageSun.1"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余][時时][間间]|剩[余餘][時时][間间]|剩[餘余][时時][間间]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ],
+                  "index": 3,
+                  "sub_name": "Mij_Law_StageSun.2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "慈愛之錘",
+          "label": "慈愛之錘",
+          "pipeline_override": {
+            "Mij_Law_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "慈[愛爱]|慈[爱愛]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageSun.1"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余][時时][間间]|剩[余餘][時时][間间]|剩[餘余][时時][間间]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ],
+                  "index": 3,
+                  "sub_name": "Mij_Law_StageSun.2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "疾猛之弓",
+          "label": "疾猛之弓",
+          "pipeline_override": {
+            "Mij_Law_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "疾猛",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageSun.1"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余][時时][間间]|剩[余餘][時时][間间]|剩[餘余][时時][間间]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ],
+                  "index": 3,
+                  "sub_name": "Mij_Law_StageSun.2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "輕靈之甲",
+          "label": "輕靈之甲",
+          "pipeline_override": {
+            "Mij_Law_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "[輕轻][靈灵]|[轻輕][灵靈]|[輕轻][灵靈]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageSun.1"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余][時时][間间]|剩[余餘][時时][間间]|剩[餘余][时時][間间]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ],
+                  "index": 3,
+                  "sub_name": "Mij_Law_StageSun.2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "護佑之羽",
+          "label": "護佑之羽",
+          "pipeline_override": {
+            "Mij_Law_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "[護护]佑|[护護]佑",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageSun.1"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余][時时][間间]|剩[余餘][時时][間间]|剩[餘余][时時][間间]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ],
+                  "index": 3,
+                  "sub_name": "Mij_Law_StageSun.2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "鋒銳之槍",
+          "label": "鋒銳之槍",
+          "pipeline_override": {
+            "Mij_Law_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "[鋒锋][銳锐]|[锋鋒][锐銳]|[鋒锋][锐銳]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageSun.1"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余][時时][間间]|剩[余餘][時时][間间]|剩[餘余][时時][間间]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ],
+                  "index": 3,
+                  "sub_name": "Mij_Law_StageSun.2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "睿智之杖",
+          "label": "睿智之杖",
+          "pipeline_override": {
+            "Mij_Law_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "睿智",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageSun.1"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余][時时][間间]|剩[余餘][時时][間间]|剩[餘余][时時][間间]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ],
+                  "index": 3,
+                  "sub_name": "Mij_Law_StageSun.2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "淵嶽之鎧",
+          "label": "淵嶽之鎧",
+          "pipeline_override": {
+            "Mij_Law_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "[淵渊][嶽岳]|[渊淵][岳嶽]|[淵渊][岳嶽]|[淵渊][獄狱]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageSun.1"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余][時时][間间]|剩[余餘][時时][間间]|剩[餘余][时時][間间]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ],
+                  "index": 3,
+                  "sub_name": "Mij_Law_StageSun.2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "虔信之冠",
+          "label": "虔信之冠",
+          "pipeline_override": {
+            "Mij_Law_StageSun": {
+              "all_of": [
+                {
+                  "sub_name": "Mij_Law_StageSun.pick",
+                  "recognition": "OCR",
+                  "expected": "虔信|虔[誠诚]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余]|剩[余餘]|小[時时]|小[时時]|分[鐘钟]|分[钟鍾]|\\d\\s*天",
+                  "roi": "Mij_Law_StageSun.pick",
+                  "roi_offset": [
+                    -55,
+                    15,
+                    130,
+                    45
+                  ],
+                  "sub_name": "Mij_Law_StageSun.1"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "剩[餘余][時时][間间]|剩[余餘][時时][間间]|剩[餘余][时時][間间]",
+                  "roi": [
+                    0,
+                    80,
+                    520,
+                    640
+                  ],
+                  "index": 3,
+                  "sub_name": "Mij_Law_StageSun.2"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "default_case": "榮耀之劍",
+      "icon": "icons/law.png"
+    },
+    "Law_Fallback": {
+      "type": "select",
+      "label": "$o.Law_Fallback",
+      "cases": [
+        {
+          "name": "any",
+          "label": "$o.fallback.any",
+          "pipeline_override": {
+            "Mij_Law_StageAny": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "skip",
+          "label": "$o.fallback.skip",
+          "pipeline_override": {
+            "Mij_Law_StageAny": {
+              "enabled": false
+            }
+          }
+        }
+      ],
+      "default_case": "any",
+      "icon": "icons/law.png"
+    },
+    "Mij_Gym": {
+      "type": "switch",
+      "label": "$m.gym",
+      "icon": "icons/gym.png",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$yes",
+          "pipeline_override": {
+            "Mij_Gym": {
+              "enabled": true
+            }
+          },
+          "option": [
+            "Gym_G1",
+            "Gym_G2",
+            "Gym_G3",
+            "Gym_Sun",
+            "Gym_Fallback",
+            "Gym_Count"
+          ]
+        },
+        {
+          "name": "No",
+          "label": "$no",
+          "pipeline_override": {
+            "Mij_Gym": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "Mij_Train": {
+      "type": "switch",
+      "label": "$m.train",
+      "icon": "icons/train.png",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$yes",
+          "pipeline_override": {
+            "Mij_Train": {
+              "enabled": true
+            }
+          },
+          "option": [
+            "Train_Count"
+          ]
+        },
+        {
+          "name": "No",
+          "label": "$no",
+          "pipeline_override": {
+            "Mij_Train": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "Mij_Goddess": {
+      "type": "switch",
+      "label": "$m.goddess",
+      "icon": "icons/goddess.png",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$yes",
+          "pipeline_override": {
+            "Mij_Goddess": {
+              "enabled": true
+            }
+          },
+          "option": [
+            "Goddess_Count"
+          ]
+        },
+        {
+          "name": "No",
+          "label": "$no",
+          "pipeline_override": {
+            "Mij_Goddess": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "Mij_Bond": {
+      "type": "switch",
+      "label": "$m.bond",
+      "icon": "icons/bond.png",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$yes",
+          "pipeline_override": {
+            "Mij_Bond": {
+              "enabled": true
+            }
+          },
+          "option": [
+            "Bond_Count"
+          ]
+        },
+        {
+          "name": "No",
+          "label": "$no",
+          "pipeline_override": {
+            "Mij_Bond": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "Mij_Temple": {
+      "type": "switch",
+      "label": "$m.temple",
+      "icon": "icons/temple.png",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$yes",
+          "pipeline_override": {
+            "Mij_Temple": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$no",
+          "pipeline_override": {
+            "Mij_Temple": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "Mij_Law": {
+      "type": "switch",
+      "label": "$m.law",
+      "icon": "icons/law.png",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$yes",
+          "pipeline_override": {
+            "Mij_Law": {
+              "enabled": true
+            }
+          },
+          "option": [
+            "Law_G1",
+            "Law_G2",
+            "Law_G3",
+            "Law_G4",
+            "Law_G5",
+            "Law_G6",
+            "Law_Sun",
+            "Law_Fallback",
+            "Law_Count"
+          ]
+        },
+        {
+          "name": "No",
+          "label": "$no",
+          "pipeline_override": {
+            "Mij_Law": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "Mij_Time": {
+      "type": "switch",
+      "label": "$o.trial",
+      "description": "$o.trial.d",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "No",
+          "label": "$no",
+          "pipeline_override": {
+            "Mij_Time": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "$yes",
+          "pipeline_override": {
+            "Mij_Time": {
+              "enabled": true
+            }
+          }
+        }
+      ]
+    },
+    "Mij_Burger": {
+      "type": "switch",
+      "label": "$o.burger",
+      "description": "$o.burger.desc",
+      "cases": [
+        {
+          "name": "No",
+          "label": "$no",
+          "pipeline_override": {
+            "Mij_Gym_Burger": {
+              "enabled": false
+            },
+            "Mij_Gym_Low": {
+              "enabled": true
+            },
+            "Mij_Gym_Ready": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Gym_Ready.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Gym_Ready.1"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "^(?:[2-9][0-9]|[1-9][0-9]{2,3})\\s*[/／]\\s*[1-9][0-9]{1,3}$",
+                  "roi": [
+                    885,
+                    0,
+                    123,
+                    55
+                  ],
+                  "threshold": 0.6,
+                  "sub_name": "Mij_Gym_Ready.2"
+                }
+              ]
+            },
+            "Mij_Gym_Again": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Gym_Again.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Gym_Again.1"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "再次[掃扫]",
+                  "roi": [
+                    550,
+                    500,
+                    500,
+                    120
+                  ],
+                  "sub_name": "Mij_Gym_Again.2"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "^(?:[2-9][0-9]|[1-9][0-9]{2,3})\\s*[/／]\\s*[1-9][0-9]{1,3}$",
+                  "roi": [
+                    885,
+                    0,
+                    123,
+                    55
+                  ],
+                  "threshold": 0.6,
+                  "sub_name": "Mij_Gym_Again.3"
+                }
+              ]
+            },
+            "Mij_Train_Burger": {
+              "enabled": false
+            },
+            "Mij_Train_Low": {
+              "enabled": true
+            },
+            "Mij_Train_Ready": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Train_Ready.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Train_Ready.1"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "^(?:[2-9][0-9]|[1-9][0-9]{2,3})\\s*[/／]\\s*[1-9][0-9]{1,3}$",
+                  "roi": [
+                    885,
+                    0,
+                    123,
+                    55
+                  ],
+                  "threshold": 0.6,
+                  "sub_name": "Mij_Train_Ready.2"
+                }
+              ]
+            },
+            "Mij_Train_Again": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Train_Again.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Train_Again.1"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "再次[掃扫]",
+                  "roi": [
+                    550,
+                    500,
+                    500,
+                    120
+                  ],
+                  "sub_name": "Mij_Train_Again.2"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "^(?:[2-9][0-9]|[1-9][0-9]{2,3})\\s*[/／]\\s*[1-9][0-9]{1,3}$",
+                  "roi": [
+                    885,
+                    0,
+                    123,
+                    55
+                  ],
+                  "threshold": 0.6,
+                  "sub_name": "Mij_Train_Again.3"
+                }
+              ]
+            },
+            "Mij_Goddess_Burger": {
+              "enabled": false
+            },
+            "Mij_Goddess_Low": {
+              "enabled": true
+            },
+            "Mij_Goddess_Ready": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Goddess_Ready.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Goddess_Ready.1"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "^(?:[2-9][0-9]|[1-9][0-9]{2,3})\\s*[/／]\\s*[1-9][0-9]{1,3}$",
+                  "roi": [
+                    885,
+                    0,
+                    123,
+                    55
+                  ],
+                  "threshold": 0.6,
+                  "sub_name": "Mij_Goddess_Ready.2"
+                }
+              ]
+            },
+            "Mij_Goddess_Again": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Goddess_Again.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Goddess_Again.1"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "再次[掃扫]",
+                  "roi": [
+                    550,
+                    500,
+                    500,
+                    120
+                  ],
+                  "sub_name": "Mij_Goddess_Again.2"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "^(?:[2-9][0-9]|[1-9][0-9]{2,3})\\s*[/／]\\s*[1-9][0-9]{1,3}$",
+                  "roi": [
+                    885,
+                    0,
+                    123,
+                    55
+                  ],
+                  "threshold": 0.6,
+                  "sub_name": "Mij_Goddess_Again.3"
+                }
+              ]
+            },
+            "Mij_Bond_Burger": {
+              "enabled": false
+            },
+            "Mij_Bond_Low": {
+              "enabled": true
+            },
+            "Mij_Bond_Ready": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Bond_Ready.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Bond_Ready.1"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "^(?:[2-9][0-9]|[1-9][0-9]{2,3})\\s*[/／]\\s*[1-9][0-9]{1,3}$",
+                  "roi": [
+                    885,
+                    0,
+                    123,
+                    55
+                  ],
+                  "threshold": 0.6,
+                  "sub_name": "Mij_Bond_Ready.2"
+                }
+              ]
+            },
+            "Mij_Bond_Again": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Bond_Again.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Bond_Again.1"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "再次[掃扫]",
+                  "roi": [
+                    550,
+                    500,
+                    500,
+                    120
+                  ],
+                  "sub_name": "Mij_Bond_Again.2"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "^(?:[2-9][0-9]|[1-9][0-9]{2,3})\\s*[/／]\\s*[1-9][0-9]{1,3}$",
+                  "roi": [
+                    885,
+                    0,
+                    123,
+                    55
+                  ],
+                  "threshold": 0.6,
+                  "sub_name": "Mij_Bond_Again.3"
+                }
+              ]
+            },
+            "Mij_Temple_Burger": {
+              "enabled": false
+            },
+            "Mij_Temple_Low": {
+              "enabled": true
+            },
+            "Mij_Temple_Ready": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Temple_Ready.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Temple_Ready.1"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "^(?:[2-9][0-9]|[1-9][0-9]{2,3})\\s*[/／]\\s*[1-9][0-9]{1,3}$",
+                  "roi": [
+                    885,
+                    0,
+                    123,
+                    55
+                  ],
+                  "threshold": 0.6,
+                  "sub_name": "Mij_Temple_Ready.2"
+                }
+              ]
+            },
+            "Mij_Temple_Again": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Temple_Again.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Temple_Again.1"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "再次[掃扫]",
+                  "roi": [
+                    550,
+                    500,
+                    500,
+                    120
+                  ],
+                  "sub_name": "Mij_Temple_Again.2"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "^(?:[2-9][0-9]|[1-9][0-9]{2,3})\\s*[/／]\\s*[1-9][0-9]{1,3}$",
+                  "roi": [
+                    885,
+                    0,
+                    123,
+                    55
+                  ],
+                  "threshold": 0.6,
+                  "sub_name": "Mij_Temple_Again.3"
+                }
+              ]
+            },
+            "Mij_Law_Burger": {
+              "enabled": false
+            },
+            "Mij_Law_Low": {
+              "enabled": true
+            },
+            "Mij_Law_Ready": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        800,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Law_Ready.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        838,
+                        8,
+                        48,
+                        34
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Law_Ready.1"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "^(?:[2-9][0-9]|[1-9][0-9]{2,3})\\s*[/／]\\s*[1-9][0-9]{1,3}$",
+                  "roi": [
+                    986,
+                    0,
+                    185,
+                    55
+                  ],
+                  "threshold": 0.6,
+                  "sub_name": "Mij_Law_Ready.2"
+                }
+              ]
+            },
+            "Mij_Law_Again": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        800,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Law_Again.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        838,
+                        8,
+                        48,
+                        34
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Law_Again.1"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "再次[掃扫]",
+                  "roi": [
+                    550,
+                    500,
+                    500,
+                    120
+                  ],
+                  "sub_name": "Mij_Law_Again.2"
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "^(?:[2-9][0-9]|[1-9][0-9]{2,3})\\s*[/／]\\s*[1-9][0-9]{1,3}$",
+                  "roi": [
+                    986,
+                    0,
+                    185,
+                    55
+                  ],
+                  "threshold": 0.6,
+                  "sub_name": "Mij_Law_Again.3"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "$yes",
+          "pipeline_override": {
+            "Mij_Gym_Burger": {
+              "enabled": true
+            },
+            "Mij_Gym_Low": {
+              "enabled": false
+            },
+            "Mij_Gym_Ready": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Gym_Ready.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Gym_Ready.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            "Mij_Gym_Again": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Gym_Again.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Gym_Again.1"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "再次[掃扫]",
+                  "roi": [
+                    550,
+                    500,
+                    500,
+                    120
+                  ],
+                  "sub_name": "Mij_Gym_Again.2"
+                }
+              ]
+            },
+            "Mij_Train_Burger": {
+              "enabled": true
+            },
+            "Mij_Train_Low": {
+              "enabled": false
+            },
+            "Mij_Train_Ready": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Train_Ready.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Train_Ready.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            "Mij_Train_Again": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Train_Again.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Train_Again.1"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "再次[掃扫]",
+                  "roi": [
+                    550,
+                    500,
+                    500,
+                    120
+                  ],
+                  "sub_name": "Mij_Train_Again.2"
+                }
+              ]
+            },
+            "Mij_Goddess_Burger": {
+              "enabled": true
+            },
+            "Mij_Goddess_Low": {
+              "enabled": false
+            },
+            "Mij_Goddess_Ready": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Goddess_Ready.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Goddess_Ready.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            "Mij_Goddess_Again": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Goddess_Again.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Goddess_Again.1"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "再次[掃扫]",
+                  "roi": [
+                    550,
+                    500,
+                    500,
+                    120
+                  ],
+                  "sub_name": "Mij_Goddess_Again.2"
+                }
+              ]
+            },
+            "Mij_Bond_Burger": {
+              "enabled": true
+            },
+            "Mij_Bond_Low": {
+              "enabled": false
+            },
+            "Mij_Bond_Ready": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Bond_Ready.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Bond_Ready.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            "Mij_Bond_Again": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Bond_Again.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Bond_Again.1"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "再次[掃扫]",
+                  "roi": [
+                    550,
+                    500,
+                    500,
+                    120
+                  ],
+                  "sub_name": "Mij_Bond_Again.2"
+                }
+              ]
+            },
+            "Mij_Temple_Burger": {
+              "enabled": true
+            },
+            "Mij_Temple_Low": {
+              "enabled": false
+            },
+            "Mij_Temple_Ready": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Temple_Ready.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Temple_Ready.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            "Mij_Temple_Again": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        690,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Temple_Again.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        724,
+                        5,
+                        61,
+                        37
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Temple_Again.1"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "再次[掃扫]",
+                  "roi": [
+                    550,
+                    500,
+                    500,
+                    120
+                  ],
+                  "sub_name": "Mij_Temple_Again.2"
+                }
+              ]
+            },
+            "Mij_Law_Burger": {
+              "enabled": true
+            },
+            "Mij_Law_Low": {
+              "enabled": false
+            },
+            "Mij_Law_Ready": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        800,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Law_Ready.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        838,
+                        8,
+                        48,
+                        34
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Law_Ready.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            "Mij_Law_Again": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        800,
+                        0,
+                        150,
+                        50
+                      ],
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Law_Again.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]$",
+                      "roi": [
+                        838,
+                        8,
+                        48,
+                        34
+                      ],
+                      "only_rec": true,
+                      "threshold": 0.6,
+                      "sub_name": "Mij_Law_Again.1"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "再次[掃扫]",
+                  "roi": [
+                    550,
+                    500,
+                    500,
+                    120
+                  ],
+                  "sub_name": "Mij_Law_Again.2"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "default_case": "No"
+    },
+    "Arena_Count": {
+      "type": "select",
+      "label": "$o.arena.count",
+      "cases": [
+        {
+          "name": "1",
+          "label": "$o.arena.1",
+          "pipeline_override": {
+            "Arena_Challenge": {
+              "max_hit": 1
+            }
+          }
+        },
+        {
+          "name": "5",
+          "label": "$o.arena.5",
+          "pipeline_override": {
+            "Arena_Challenge": {
+              "max_hit": 5
+            }
+          }
+        },
+        {
+          "name": "3",
+          "label": "$o.arena.3",
+          "pipeline_override": {
+            "Arena_Challenge": {
+              "max_hit": 3
+            }
+          }
+        }
+      ],
+      "default_case": "1"
+    },
+    "Arena_Target": {
+      "type": "select",
+      "label": "$o.arena.target",
+      "cases": [
+        {
+          "name": "0",
+          "label": "$o.arena.l",
+          "pipeline_override": {
+            "Arena_Challenge": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "[競竞]技[場场]",
+                      "roi": [
+                        600,
+                        50,
+                        260,
+                        70
+                      ],
+                      "sub_name": "Arena_Challenge.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "防守[陣阵]容",
+                      "roi": [
+                        40,
+                        630,
+                        150,
+                        75
+                      ],
+                      "sub_name": "Arena_Challenge.1"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "本[週周][勝胜][場场]",
+                      "roi": [
+                        900,
+                        610,
+                        200,
+                        70
+                      ],
+                      "sub_name": "Arena_Challenge.2"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "本[週周][勝胜][場场]",
+                  "roi": [
+                    900,
+                    610,
+                    200,
+                    70
+                  ],
+                  "sub_name": "Arena_Challenge.3"
+                },
+                {
+                  "recognition": "TemplateMatch",
+                  "template": "arena/challenge.png",
+                  "roi": [
+                    300,
+                    440,
+                    900,
+                    140
+                  ],
+                  "threshold": 0.7,
+                  "order_by": "Horizontal",
+                  "index": 0
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]\\D?\\D?$",
+                  "roi": [
+                    470,
+                    5,
+                    110,
+                    45
+                  ],
+                  "threshold": 0.6,
+                  "sub_name": "Arena_Challenge.4"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "1",
+          "label": "$o.arena.m",
+          "pipeline_override": {
+            "Arena_Challenge": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "[競竞]技[場场]",
+                      "roi": [
+                        600,
+                        50,
+                        260,
+                        70
+                      ],
+                      "sub_name": "Arena_Challenge.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "防守[陣阵]容",
+                      "roi": [
+                        40,
+                        630,
+                        150,
+                        75
+                      ],
+                      "sub_name": "Arena_Challenge.1"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "本[週周][勝胜][場场]",
+                      "roi": [
+                        900,
+                        610,
+                        200,
+                        70
+                      ],
+                      "sub_name": "Arena_Challenge.2"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "本[週周][勝胜][場场]",
+                  "roi": [
+                    900,
+                    610,
+                    200,
+                    70
+                  ],
+                  "sub_name": "Arena_Challenge.3"
+                },
+                {
+                  "recognition": "TemplateMatch",
+                  "template": "arena/challenge.png",
+                  "roi": [
+                    300,
+                    440,
+                    900,
+                    140
+                  ],
+                  "threshold": 0.7,
+                  "order_by": "Horizontal",
+                  "index": 1
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]\\D?\\D?$",
+                  "roi": [
+                    470,
+                    5,
+                    110,
+                    45
+                  ],
+                  "threshold": 0.6,
+                  "sub_name": "Arena_Challenge.4"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "2",
+          "label": "$o.arena.r",
+          "pipeline_override": {
+            "Arena_Challenge": {
+              "all_of": [
+                {
+                  "recognition": "Or",
+                  "any_of": [
+                    {
+                      "recognition": "OCR",
+                      "expected": "[競竞]技[場场]",
+                      "roi": [
+                        600,
+                        50,
+                        260,
+                        70
+                      ],
+                      "sub_name": "Arena_Challenge.0"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "防守[陣阵]容",
+                      "roi": [
+                        40,
+                        630,
+                        150,
+                        75
+                      ],
+                      "sub_name": "Arena_Challenge.1"
+                    },
+                    {
+                      "recognition": "OCR",
+                      "expected": "本[週周][勝胜][場场]",
+                      "roi": [
+                        900,
+                        610,
+                        200,
+                        70
+                      ],
+                      "sub_name": "Arena_Challenge.2"
+                    }
+                  ]
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "本[週周][勝胜][場场]",
+                  "roi": [
+                    900,
+                    610,
+                    200,
+                    70
+                  ],
+                  "sub_name": "Arena_Challenge.3"
+                },
+                {
+                  "recognition": "TemplateMatch",
+                  "template": "arena/challenge.png",
+                  "roi": [
+                    300,
+                    440,
+                    900,
+                    140
+                  ],
+                  "threshold": 0.7,
+                  "order_by": "Horizontal",
+                  "index": 2
+                },
+                {
+                  "recognition": "OCR",
+                  "expected": "^[1-9]\\s*[/／1Il|]\\s*[1-9]\\D?\\D?$",
+                  "roi": [
+                    470,
+                    5,
+                    110,
+                    45
+                  ],
+                  "threshold": 0.6,
+                  "sub_name": "Arena_Challenge.4"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "default_case": "0"
+    },
+    "Summon_Count": {
+      "type": "input",
+      "label": "$o.summon",
+      "description": "$o.summon.desc",
+      "inputs": [
+        {
+          "name": "count",
+          "label": "$o.summon.n",
+          "default": "1",
+          "pipeline_type": "int",
+          "verify": "^[1-9][0-9]?$",
+          "pattern_msg": "$o.summon.err"
+        }
+      ],
+      "pipeline_override": {
+        "Summon_Page": {
+          "max_hit": "{count}"
+        }
+      }
+    },
+    "Fate_Count": {
+      "type": "select",
+      "label": "$o.fate",
+      "cases": [
+        {
+          "name": "3",
+          "label": "$o.fate.3",
+          "pipeline_override": {
+            "Fate_Card1": {
+              "enabled": true
+            },
+            "Fate_Card2": {
+              "enabled": false
+            },
+            "Fate_Card3": {
+              "enabled": false
+            },
+            "Fate_Card4": {
+              "enabled": false
+            },
+            "Fate_Card5": {
+              "enabled": false
+            },
+            "Fate_Card6": {
+              "enabled": false
+            },
+            "Fate_Card7": {
+              "enabled": false
+            },
+            "Fate_Card8": {
+              "enabled": false
+            },
+            "Fate_Card9": {
+              "enabled": false
+            },
+            "Fate_Card10": {
+              "enabled": false
+            },
+            "Fate_Card11": {
+              "enabled": false
+            },
+            "Fate_Card12": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "6",
+          "label": "$o.fate.6",
+          "pipeline_override": {
+            "Fate_Card1": {
+              "enabled": true
+            },
+            "Fate_Card2": {
+              "enabled": true
+            },
+            "Fate_Card3": {
+              "enabled": false
+            },
+            "Fate_Card4": {
+              "enabled": false
+            },
+            "Fate_Card5": {
+              "enabled": false
+            },
+            "Fate_Card6": {
+              "enabled": false
+            },
+            "Fate_Card7": {
+              "enabled": false
+            },
+            "Fate_Card8": {
+              "enabled": false
+            },
+            "Fate_Card9": {
+              "enabled": false
+            },
+            "Fate_Card10": {
+              "enabled": false
+            },
+            "Fate_Card11": {
+              "enabled": false
+            },
+            "Fate_Card12": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "9",
+          "label": "$o.fate.9",
+          "pipeline_override": {
+            "Fate_Card1": {
+              "enabled": true
+            },
+            "Fate_Card2": {
+              "enabled": true
+            },
+            "Fate_Card3": {
+              "enabled": true
+            },
+            "Fate_Card4": {
+              "enabled": false
+            },
+            "Fate_Card5": {
+              "enabled": false
+            },
+            "Fate_Card6": {
+              "enabled": false
+            },
+            "Fate_Card7": {
+              "enabled": false
+            },
+            "Fate_Card8": {
+              "enabled": false
+            },
+            "Fate_Card9": {
+              "enabled": false
+            },
+            "Fate_Card10": {
+              "enabled": false
+            },
+            "Fate_Card11": {
+              "enabled": false
+            },
+            "Fate_Card12": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "12",
+          "label": "$o.fate.12",
+          "pipeline_override": {
+            "Fate_Card1": {
+              "enabled": true
+            },
+            "Fate_Card2": {
+              "enabled": true
+            },
+            "Fate_Card3": {
+              "enabled": true
+            },
+            "Fate_Card4": {
+              "enabled": true
+            },
+            "Fate_Card5": {
+              "enabled": false
+            },
+            "Fate_Card6": {
+              "enabled": false
+            },
+            "Fate_Card7": {
+              "enabled": false
+            },
+            "Fate_Card8": {
+              "enabled": false
+            },
+            "Fate_Card9": {
+              "enabled": false
+            },
+            "Fate_Card10": {
+              "enabled": false
+            },
+            "Fate_Card11": {
+              "enabled": false
+            },
+            "Fate_Card12": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "15",
+          "label": "$o.fate.15",
+          "pipeline_override": {
+            "Fate_Card1": {
+              "enabled": true
+            },
+            "Fate_Card2": {
+              "enabled": true
+            },
+            "Fate_Card3": {
+              "enabled": true
+            },
+            "Fate_Card4": {
+              "enabled": true
+            },
+            "Fate_Card5": {
+              "enabled": true
+            },
+            "Fate_Card6": {
+              "enabled": false
+            },
+            "Fate_Card7": {
+              "enabled": false
+            },
+            "Fate_Card8": {
+              "enabled": false
+            },
+            "Fate_Card9": {
+              "enabled": false
+            },
+            "Fate_Card10": {
+              "enabled": false
+            },
+            "Fate_Card11": {
+              "enabled": false
+            },
+            "Fate_Card12": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "18",
+          "label": "$o.fate.18",
+          "pipeline_override": {
+            "Fate_Card1": {
+              "enabled": true
+            },
+            "Fate_Card2": {
+              "enabled": true
+            },
+            "Fate_Card3": {
+              "enabled": true
+            },
+            "Fate_Card4": {
+              "enabled": true
+            },
+            "Fate_Card5": {
+              "enabled": true
+            },
+            "Fate_Card6": {
+              "enabled": true
+            },
+            "Fate_Card7": {
+              "enabled": false
+            },
+            "Fate_Card8": {
+              "enabled": false
+            },
+            "Fate_Card9": {
+              "enabled": false
+            },
+            "Fate_Card10": {
+              "enabled": false
+            },
+            "Fate_Card11": {
+              "enabled": false
+            },
+            "Fate_Card12": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "24",
+          "label": "$o.fate.24",
+          "pipeline_override": {
+            "Fate_Card1": {
+              "enabled": true
+            },
+            "Fate_Card2": {
+              "enabled": true
+            },
+            "Fate_Card3": {
+              "enabled": true
+            },
+            "Fate_Card4": {
+              "enabled": true
+            },
+            "Fate_Card5": {
+              "enabled": true
+            },
+            "Fate_Card6": {
+              "enabled": true
+            },
+            "Fate_Card7": {
+              "enabled": true
+            },
+            "Fate_Card8": {
+              "enabled": true
+            },
+            "Fate_Card9": {
+              "enabled": false
+            },
+            "Fate_Card10": {
+              "enabled": false
+            },
+            "Fate_Card11": {
+              "enabled": false
+            },
+            "Fate_Card12": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "27",
+          "label": "$o.fate.27",
+          "pipeline_override": {
+            "Fate_Card1": {
+              "enabled": true
+            },
+            "Fate_Card2": {
+              "enabled": true
+            },
+            "Fate_Card3": {
+              "enabled": true
+            },
+            "Fate_Card4": {
+              "enabled": true
+            },
+            "Fate_Card5": {
+              "enabled": true
+            },
+            "Fate_Card6": {
+              "enabled": true
+            },
+            "Fate_Card7": {
+              "enabled": true
+            },
+            "Fate_Card8": {
+              "enabled": true
+            },
+            "Fate_Card9": {
+              "enabled": true
+            },
+            "Fate_Card10": {
+              "enabled": false
+            },
+            "Fate_Card11": {
+              "enabled": false
+            },
+            "Fate_Card12": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "36",
+          "label": "$o.fate.36",
+          "pipeline_override": {
+            "Fate_Card1": {
+              "enabled": true
+            },
+            "Fate_Card2": {
+              "enabled": true
+            },
+            "Fate_Card3": {
+              "enabled": true
+            },
+            "Fate_Card4": {
+              "enabled": true
+            },
+            "Fate_Card5": {
+              "enabled": true
+            },
+            "Fate_Card6": {
+              "enabled": true
+            },
+            "Fate_Card7": {
+              "enabled": true
+            },
+            "Fate_Card8": {
+              "enabled": true
+            },
+            "Fate_Card9": {
+              "enabled": true
+            },
+            "Fate_Card10": {
+              "enabled": true
+            },
+            "Fate_Card11": {
+              "enabled": true
+            },
+            "Fate_Card12": {
+              "enabled": true
+            }
+          }
+        }
+      ],
+      "default_case": "9"
+    },
+    "Fate_Auto": {
+      "type": "switch",
+      "label": "$o.fate.auto",
+      "description": "$o.fate.desc",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$yes",
+          "pipeline_override": {
+            "Fate_Card1": {
+              "enabled": true
+            },
+            "Fate_Card2": {
+              "enabled": true
+            },
+            "Fate_Card3": {
+              "enabled": true
+            },
+            "Fate_Card4": {
+              "enabled": true
+            },
+            "Fate_Card5": {
+              "enabled": true
+            },
+            "Fate_Card6": {
+              "enabled": true
+            },
+            "Fate_Card7": {
+              "enabled": true
+            },
+            "Fate_Card8": {
+              "enabled": true
+            },
+            "Fate_Card9": {
+              "enabled": true
+            },
+            "Fate_Card10": {
+              "enabled": true
+            },
+            "Fate_Card11": {
+              "enabled": true
+            },
+            "Fate_Card12": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$no",
+          "pipeline_override": {},
+          "option": [
+            "Fate_Count"
+          ]
+        }
+      ],
+      "default_case": "Yes"
+    },
+    "Fate_Burger": {
+      "type": "switch",
+      "label": "$o.fate.burger",
+      "description": "$o.fate.burger.desc",
+      "cases": [
+        {
+          "name": "No",
+          "label": "$no",
+          "pipeline_override": {
+            "Fate_Burger": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "$yes",
+          "pipeline_override": {
+            "Fate_Burger": {
+              "enabled": true
+            }
+          }
+        }
+      ],
+      "default_case": "No"
+    },
+    "Event_Max": {
+      "type": "select",
+      "label": "$o.ev.max",
+      "cases": [
+        {
+          "name": "1",
+          "label": "$o.ev.max1",
+          "pipeline_override": {
+            "Ev_Result": {
+              "next": [
+                "Ev_Paid",
+                "Ev_OneDone"
+              ]
+            }
+          }
+        },
+        {
+          "name": "all",
+          "label": "$o.ev.maxall",
+          "pipeline_override": {
+            "Ev_Result": {
+              "next": [
+                "Ev_Paid",
+                "Ev_After"
+              ]
+            }
+          }
+        }
+      ],
+      "default_case": "1",
+      "description": "$o.ev.max.desc"
+    },
+    "Event_Rounds": {
+      "type": "select",
+      "label": "$o.ev.rounds",
+      "cases": [
+        {
+          "name": "2",
+          "label": "$o.ev.r2",
+          "pipeline_override": {
+            "Ev_Wait": {
+              "enabled": true,
+              "max_hit": 1
+            }
+          }
+        },
+        {
+          "name": "1",
+          "label": "$o.ev.r1",
+          "pipeline_override": {
+            "Ev_Wait": {
+              "enabled": false,
+              "max_hit": 1
+            }
+          }
+        },
+        {
+          "name": "3",
+          "label": "$o.ev.r3",
+          "pipeline_override": {
+            "Ev_Wait": {
+              "enabled": true,
+              "max_hit": 2
+            }
+          }
+        },
+        {
+          "name": "5",
+          "label": "$o.ev.r5",
+          "pipeline_override": {
+            "Ev_Wait": {
+              "enabled": true,
+              "max_hit": 4
+            }
+          }
+        },
+        {
+          "name": "10",
+          "label": "$o.ev.r10",
+          "pipeline_override": {
+            "Ev_Wait": {
+              "enabled": true,
+              "max_hit": 9
+            }
+          }
+        }
+      ],
+      "default_case": "2",
+      "description": "$o.ev.rounds.desc"
+    },
+    "Event_Wait": {
+      "type": "select",
+      "label": "$o.ev.wait",
+      "cases": [
+        {
+          "name": "5",
+          "label": "$o.min.5",
+          "pipeline_override": {
+            "Ev_Wait": {
+              "pre_delay": 300000
+            }
+          }
+        },
+        {
+          "name": "2",
+          "label": "$o.min.2",
+          "pipeline_override": {
+            "Ev_Wait": {
+              "pre_delay": 120000
+            }
+          }
+        },
+        {
+          "name": "10",
+          "label": "$o.min.10",
+          "pipeline_override": {
+            "Ev_Wait": {
+              "pre_delay": 600000
+            }
+          }
+        },
+        {
+          "name": "15",
+          "label": "$o.min.15",
+          "pipeline_override": {
+            "Ev_Wait": {
+              "pre_delay": 900000
+            }
+          }
+        },
+        {
+          "name": "30",
+          "label": "$o.min.30",
+          "pipeline_override": {
+            "Ev_Wait": {
+              "pre_delay": 1800000
+            }
+          }
+        }
+      ],
+      "default_case": "5"
+    },
+    "Launch_Auto": {
+      "type": "switch",
+      "controller": [
+        "Win32-Bg",
+        "Win32-PW",
+        "Win32-Mouse",
+        "Win32-Fg"
+      ],
+      "label": "$o.launch",
+      "description": "$o.launch.desc",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$yes"
+        },
+        {
+          "name": "No",
+          "label": "$no"
+        }
+      ],
+      "default_case": "Yes"
+    },
+    "Emu_Package": {
+      "type": "input",
+      "controller": [
+        "Emulator"
+      ],
+      "label": "$o.pkg",
+      "description": "$o.pkg.desc",
+      "inputs": [
+        {
+          "name": "package",
+          "label": "$o.pkg.n",
+          "default": "com.gamebeans.mhmnz",
+          "pipeline_type": "string",
+          "verify": "^[A-Za-z][\\w.]+(/[\\w.$]+)?$",
+          "pattern_msg": "$o.pkg.err"
+        }
+      ],
+      "pipeline_override": {
+        "Boot_App": {
+          "enabled": true,
+          "package": "{package}"
+        },
+        "Quit_App": {
+          "enabled": true,
+          "package": "{package}"
+        }
+      }
+    }
+  }
+}

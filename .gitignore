@@ -1,0 +1,6 @@
+__pycache__/
+.audit/
+assets/resource/base/model/ocr/*.onnx
+assets/resource/base/model/ocr/keys.txt
+dist/
+
