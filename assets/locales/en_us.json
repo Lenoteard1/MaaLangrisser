@@ -126,7 +126,7 @@
   "ctl.fg.d": "Game must stay in front; do not touch the mouse",
   "ctl.adb": "Emulator (experimental)",
   "ctl.adb.d": "Untested. Set the emulator to 1400x720.",
-  "res.tw": "Taiwan server",
+  "res.tw": "Taiwan server (others untested)",
   "p.safe": "Collection only",
   "p.all": "All dailies (spends stamina)",
   "f.17": "Time Trial: already done this week",

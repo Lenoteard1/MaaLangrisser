@@ -1,5 +1,5 @@
 ﻿# Opens the game if needed and checks that clicks can reach it. Two ways in:
-#   启动脚本.cmd           -> opens the game, then MFAAvalonia
+#   run without arguments -> opens the game, then MFAAvalonia
 #   -Notice, -Prepare     -> MFAAvalonia runs these before every connection (pretask)
 # The game program itself needs no elevation; its launcher does, and passes it on to the game.
 # Windows silently drops clicks from a normal program to an elevated one, so MFAAvalonia must match the game.

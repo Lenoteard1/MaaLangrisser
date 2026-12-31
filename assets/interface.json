@@ -2,9 +2,9 @@
   "interface_version": 2,
   "name": "MaaLangrisser",
   "label": "$app",
-  "title": "MaaLangrisser v0.9.6",
+  "title": "MaaLangrisser v0.9.7",
   "icon": "logo.ico",
-  "version": "v0.9.6",
+  "version": "v0.9.7",
   "description": "$app.d",
   "languages": {
     "zh_cn": "locales/zh_cn.json",

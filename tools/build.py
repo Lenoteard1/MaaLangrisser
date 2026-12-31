@@ -13,7 +13,7 @@ parser.add_argument("--runtime", type=Path, default=Path("D:/AutoGame/MaaLangris
 parser.add_argument("--install", type=Path, help="Also upgrade this installed copy in place; its old files go to backup/")
 args = parser.parse_args()
 assets = root / "assets"
-target = root / "dist/MaaLangrisser-v0.9.6"
+target = root / "dist/MaaLangrisser-v0.9.7"
 if target.resolve() != target or args.runtime.resolve() == target:
     raise SystemExit("Unexpected build destination")
 model = Path("resource/base/model/ocr")
@@ -22,8 +22,10 @@ for name in ("det.onnx", "rec.onnx", "keys.txt"):
         shutil.copy2(args.runtime / model / name, assets / model / name)
 subprocess.run([sys.executable, "-X", "utf8", str(root / "src/iface2.py")], check=True)
 target.mkdir(parents=True, exist_ok=True)
+# Leftovers of older MFAAvalonia versions. The current one neither lists nor ships them.
+stale = shutil.ignore_patterns("FluentIcons.Avalonia.dll", "MaaFramework.Binding.Extensions.dll", "MFAAvalonia.resources.dll")
 for folder in ("libs", "runtimes"):
-    shutil.copytree(args.runtime / folder, target / folder, dirs_exist_ok=True)
+    shutil.copytree(args.runtime / folder, target / folder, dirs_exist_ok=True, ignore=stale)
 for name in ("MFAAvalonia.exe", "MFAAvalonia.dll", "MFAAvalonia.deps.json",
              "MFAAvalonia.runtimeconfig.json", "libloader.dll", "LICENSE"):
     shutil.copy2(args.runtime / name, target / name)
