@@ -1,6 +1,6 @@
 # MaaLangrisser
 
-梦幻模拟战（台服 PC 版）自动日常工具，基于 [MaaFramework](https://github.com/MaaXYZ/MaaFramework) 和 [MFAAvalonia](https://github.com/MaaXYZ/MFAAvalonia)。
+梦幻模拟战（ PC运行 ）自动日常工具，基于 [MaaFramework](https://github.com/MaaXYZ/MaaFramework) 和 [MFAAvalonia](https://github.com/MaaXYZ/MFAAvalonia)。
 
 游戏可以放在后台，被其他窗口挡住也能运行，不占用鼠标。界面支持简体中文、繁体中文、英文和日文。
 
@@ -61,7 +61,7 @@
 
 ## 已知限制
 
-- 仅支持台服 PC 客户端，模拟器模式还没有实机测试。
+- 仅完整测试过台服 PC 客户端，模拟器模式还没有实机测试。
 - v0.9.6 的碎片扫荡改动只通过了离线测试。
 - 管理员权限弹窗还没有实机测试。
 
